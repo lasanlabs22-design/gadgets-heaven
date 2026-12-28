@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { rupees } from "@/lib/catalog";
-import { createStage, type Stage } from "./stage";
+import type { Stage } from "./stage";
 
 export type Slide = {
   src: string; alt: string; name: string; line: string; price: number; href: string;
@@ -10,6 +10,10 @@ export type Slide = {
   focus: [number, number];
   /** Moves the photo left on wide screens to leave room for the text. */
   shift: number;
+  /** Centre of the watch in the photo. The lens opens from here. */
+  spot: [number, number];
+  /** Lets the 3D watch land on the one in the photo: width as a share of the photo, turn in radians. */
+  land?: { width: number; turn: [number, number, number] };
 };
 
 const HOLD = 6500;
@@ -28,20 +32,25 @@ export function HeroStage({ slides }: { slides: Slide[] }) {
     let skip = () => {};
     const seen = (() => { try { return sessionStorage.getItem("gh-intro") === "1"; } catch { return false; } })();
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setMode("static"); return; }
-    createStage(canvas.current!, slides, () => !dead && setMode("live")).then((s) => {
-      if (dead) return s?.destroy();
-      if (!s) return setMode("static");
+    // On a slow connection the plain photo wins, so nobody waits for the 3D engine.
+    let late = false;
+    const patience = setTimeout(() => { late = true; if (!dead) setMode("static"); }, 6000);
+    import("./stage").then((m) => dead || late ? null : m.createStage(canvas.current!, slides, () => !dead && setMode("live"))).then((s) => {
+      clearTimeout(patience);
+      if (!s) return;
+      if (dead || late) return s.destroy();
       stage.current = s;
       setMode("intro");
       s.start(seen);
       try { sessionStorage.setItem("gh-intro", "1"); } catch { /* the intro simply plays again */ }
       skip = () => s.skip();
       for (const e of ["pointerdown", "wheel", "keydown", "touchmove"]) addEventListener(e, skip, { once: true, passive: true });
-    }, () => !dead && setMode("static"));
+    }).catch(() => { clearTimeout(patience); if (!dead) setMode("static"); });
     const io = new IntersectionObserver(([e]) => { setVisible(e.isIntersecting); stage.current?.run(e.isIntersecting); });
     io.observe(root.current!);
     return () => {
       dead = true;
+      clearTimeout(patience);
       io.disconnect();
       for (const e of ["pointerdown", "wheel", "keydown", "touchmove"]) removeEventListener(e, skip);
       stage.current?.destroy();
@@ -56,9 +65,18 @@ export function HeroStage({ slides }: { slides: Slide[] }) {
     return () => clearTimeout(t);
   }, [mode, active, paused, visible, slides.length]);
 
+  // Swipe sideways to change the photo. Vertical swipes still scroll the page.
+  const touch = useRef(0);
+  const swipe = (x: number) => {
+    const d = x - touch.current;
+    if (Math.abs(d) > 45 && (mode === "live" || mode === "static")) go((active + (d < 0 ? 1 : slides.length - 1)) % slides.length);
+  };
+
   const s = slides[active];
   return (
-    <section ref={root} className={`stage is-${mode}`} aria-label="Featured watches">
+    <section ref={root} className={`stage is-${mode}`} aria-label="Featured watches"
+      onTouchStart={(e) => { touch.current = e.touches[0].clientX; }} onTouchEnd={(e) => swipe(e.changedTouches[0].clientX)}>
+      {mode === "boot" && <div className="stage-boot" aria-hidden="true" />}
       <canvas ref={canvas} aria-hidden="true" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {mode === "static" && <img className="stage-still" src={s.src} alt="" style={{ objectPosition: `${s.focus[0] * 100}% ${s.focus[1] * 100}%` }} />}
