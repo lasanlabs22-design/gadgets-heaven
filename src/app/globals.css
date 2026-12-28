@@ -9,7 +9,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; background: var(--base); }
 body { font: 400 1.0625rem/1.55 var(--sans); color: var(--text); background: var(--base); min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1; }
-h1, h2, h3, .logo, .big-price, .t10-size, .studio-word { font-family: var(--sans); font-stretch: 125%; font-weight: 700; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+h1, h2, h3, .big-price, .t10-size, .studio-word { font-family: var(--sans); font-stretch: 125%; font-weight: 700; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
 h1 { font-size: clamp(2.3rem, 5vw, 4.2rem); }
 h2 { font-size: clamp(1.9rem, 4vw, 3.4rem); }
 h3 { font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.15; }
@@ -43,7 +43,7 @@ button { cursor: pointer; }
 .site-head .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 72px; gap: 12px; }
 .site-head nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 34px); }
 .site-head nav a { text-decoration: none; padding: 10px 0; font-weight: 500; text-shadow: 0 1px 10px #0009; } .site-head nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--ember); }
-.logo { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; font-size: 1.12rem; text-decoration: none; white-space: nowrap; letter-spacing: -.02em; text-shadow: 0 1px 10px #0009; } .logo svg { color: var(--ember); }
+.logo { display: inline-flex; align-items: center; min-height: 44px; } .logo img { display: block; width: auto; height: 58px; filter: drop-shadow(0 1px 8px #0008); }
 .cart-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: 0; background: var(--text); color: var(--base); font-weight: 650; } .cart-btn:hover { background: var(--ember); }
 .badge { background: var(--base); color: var(--text); min-width: 22px; padding: 0 6px; font-size: .85rem; }
 
@@ -152,7 +152,7 @@ form > .btn + .muted { margin-top: 14px; }
 .mails { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; margin-top: 26px; max-width: 940px; } .mails h3 { font-size: 1.1rem; } .sent-to { margin-top: 14px; overflow-wrap: anywhere; }
 .prose p { margin-top: 20px; max-width: 65ch; } .prose .btn { margin-top: 24px; }
 
-.site-foot { border-top: 1px solid var(--line); color: var(--muted); } .site-foot .logo { color: var(--text); }
+.site-foot { border-top: 1px solid var(--line); color: var(--muted); } .site-foot .logo img { height: 76px; }
 .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; padding-block: 52px; } .site-foot p { margin-top: 10px; }
 .site-foot nav { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: center; } .site-foot nav a { padding: 8px 0; } .site-foot nav a:hover { color: var(--ember); }
 
@@ -191,7 +191,6 @@ form > .btn + .muted { margin-top: 14px; }
   .gallery figure { flex-basis: min(60%, 420px); } .menu li a { padding: 10px 0; font-size: 1.3rem; }
 }
 @media (max-width: 760px) { .site-head nav a { display: none; } .site-head nav { gap: 10px; } .menu-btn { display: flex; } .form-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 640px) { .stage-slide p { min-height: 3.1em; } .site-head .wrap { min-height: 64px; } .site-head .logo { font-size: 1rem; gap: 8px; } .cart-btn { padding-inline: 14px; position: relative; } .cart-btn .badge { position: absolute; top: -7px; right: -7px; min-width: 21px; padding: 0 5px; background: var(--ember); color: var(--on-ember); font-size: .8rem; line-height: 21px; } }
+@media (max-width: 640px) { .stage-slide p { min-height: 3.1em; } .site-head .wrap { min-height: 64px; } .site-head .logo img { height: 46px; } .cart-btn { padding-inline: 14px; position: relative; } .cart-btn .badge { position: absolute; top: -7px; right: -7px; min-width: 21px; padding: 0 5px; background: var(--ember); color: var(--on-ember); font-size: .8rem; line-height: 21px; } }
 @media (max-width: 380px) { .studio-buy .ghost { display: none; } }
-@media (max-width: 340px) { .site-head .logo { font-size: .85rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }

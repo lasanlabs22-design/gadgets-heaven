@@ -7,8 +7,8 @@ import { CartButton } from "./Cart";
 
 export const Logo = () => (
   <Link href="/" className="logo" aria-label="Gadgets Heaven home">
-    <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" strokeWidth="3.4" /></svg>
-    Gadgets Heaven
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/logo.svg" alt="" width={726} height={358} />
   </Link>
 );
 
