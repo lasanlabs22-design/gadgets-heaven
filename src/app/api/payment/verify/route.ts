@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { z } from "zod";
-import { alertOwner } from "@/lib/mail";
+import { sendOrderEmails } from "@/lib/mail";
 import { findByToken, markPaid } from "@/lib/orders";
 import { verifyPayment } from "@/lib/razorpay";
 
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   if (!p.success || !order?.razorpayOrderId || !verifyPayment(order.razorpayOrderId, p.data.paymentId, p.data.signature))
     return Response.json({ error: "Payment could not be verified." }, { status: 400 });
   const paid = await markPaid(order.token, p.data.paymentId);
-  // The customer does not wait for the email. If it fails, the webhook tries again.
-  if (paid) after(() => alertOwner(paid));
+  // The customer does not wait for the emails. If the owner email fails, the webhook tries again.
+  if (paid) after(() => sendOrderEmails(paid));
   return Response.json({ ok: true });
 }

@@ -148,7 +148,8 @@ form > .btn + .muted { margin-top: 14px; }
 .modal { margin: auto; width: min(460px, 100% - 32px); padding: 34px; background: var(--panel); border-top: 3px solid var(--ember); } .modal h2 { font-size: 1.7rem; } .modal p { margin: 14px 0 22px; }
 .facts { margin: 28px 0; display: grid; gap: 18px; } dt { color: var(--muted); font-size: .95rem; } dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .preview { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 32px; } .preview h2 { margin-bottom: 8px; }
-.preview pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel); border-left: 3px solid var(--ember); padding: 16px 20px; margin-top: 16px; max-width: 420px; }
+.preview pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel); border-left: 3px solid var(--ember); padding: 16px 20px; margin-top: 12px; }
+.mails { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; margin-top: 26px; max-width: 940px; } .mails h3 { font-size: 1.1rem; } .sent-to { margin-top: 14px; overflow-wrap: anywhere; }
 .prose p { margin-top: 20px; max-width: 65ch; } .prose .btn { margin-top: 24px; }
 
 .site-foot { border-top: 1px solid var(--line); color: var(--muted); } .site-foot .logo { color: var(--text); }

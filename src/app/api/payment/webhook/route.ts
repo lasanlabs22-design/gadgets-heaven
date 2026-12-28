@@ -1,4 +1,4 @@
-import { alertOwner } from "@/lib/mail";
+import { sendOrderEmails } from "@/lib/mail";
 import { findByRazorpayId, markPaid } from "@/lib/orders";
 import { verifyWebhook } from "@/lib/razorpay";
 
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
     const payment = event.payload?.payment?.entity;
     const order = payment?.order_id ? await findByRazorpayId(payment.order_id) : undefined;
     const paid = order && await markPaid(order.token, payment.id);
-    if (paid && !(await alertOwner(paid, 1))) return new Response("Owner email failed", { status: 500 });
+    if (paid && !(await sendOrderEmails(paid, 1))) return new Response("Owner email failed", { status: 500 });
   }
   return new Response("ok");
 }
