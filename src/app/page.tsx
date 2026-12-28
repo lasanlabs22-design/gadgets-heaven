@@ -7,7 +7,7 @@ import { findImage } from "@/lib/images";
 const questions = [
   ["Which phones do the watches work with?", "The Ultra 4 Pro works with Android phones and iPhones through its app. The QR code for the app is in the manual."],
   ["Do I get all seven straps?", "Yes. Every Ultra 4 Pro box has the watch, all seven straps, a charging cable and a manual."],
-  ["Can I pay cash on delivery?", "Not yet. You can pay by UPI, card, net banking or wallet through Razorpay."],
+  ["How do I pay?", "You do not pay on this website. Once we have your order, we contact you to confirm it and arrange payment."],
   ["What if something arrives damaged?", "Message us on WhatsApp within 7 days with a photo or video. We will replace it or refund you."],
 ];
 
@@ -37,8 +37,8 @@ export default function Home() {
         <h2>From cart to doorstep</h2>
         <ol className="steps">
           <li><h3>Pick your watch</h3><p>Add it to your cart and enter your delivery address.</p></li>
-          <li><h3>Pay with Razorpay</h3><p>Use UPI, a card, net banking or a wallet. We never see your payment details.</p></li>
-          <li><h3>We start packing</h3><p>Your order reaches us the moment you pay.</p></li>
+          <li><h3>Send it on WhatsApp</h3><p>Your order opens in WhatsApp, already written out. Just press Send.</p></li>
+          <li><h3>We contact you</h3><p>We confirm your order, delivery and payment with you directly.</p></li>
         </ol>
       </section>
       <section className="wrap section split" id="questions">

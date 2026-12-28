@@ -2,7 +2,7 @@ const given = process.env.NEXT_PUBLIC_SITE_URL ?? "";
 const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 /**
- * The public address, for link previews, the sitemap and emails. On Vercel it falls back
+ * The public address, for link previews and the sitemap. On Vercel it falls back
  * to the project's own domain, also when a localhost value was copied into the settings.
  */
 export const siteUrl = (
