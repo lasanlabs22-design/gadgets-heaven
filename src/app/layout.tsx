@@ -4,16 +4,17 @@ import Link from "next/link";
 import { CartProvider } from "@/components/Cart";
 import { Logo, SiteHeader } from "@/components/SiteHeader";
 import { policies } from "@/lib/policies";
+import { shareImage, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // The width axis gives the wide headlines and the normal body text from one file.
 const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-archivo" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: { default: "Gadgets Heaven: smartwatches and strap combos", template: "%s | Gadgets Heaven" },
   description: "The Ultra 4 Pro smartwatch with seven straps for ₹1,299, and the T10 Ultra with a 2.09″ display for ₹599. Delivered across India.",
-  openGraph: { siteName: "Gadgets Heaven", type: "website", locale: "en_IN" },
+  openGraph: { siteName: "Gadgets Heaven", type: "website", locale: "en_IN", images: [shareImage("home", "Runner checking an Ultra 4 Pro smartwatch with an orange strap")] },
 };
 export const viewport: Viewport = { themeColor: "#08090b", colorScheme: "dark" };
 

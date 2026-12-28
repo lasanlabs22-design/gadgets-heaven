@@ -1,10 +1,10 @@
 import "server-only";
 import { rupees } from "./catalog";
 import { setMail, type MailStatus, type Order } from "./orders";
+import { siteUrl } from "./site";
 
 type Mail = { subject: string; text: string; html: string };
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 const itemText = (o: Order) => o.items.map((i) => `${i.qty} x ${i.name}${i.option && ` (${i.option})`}`);
 const addressLines = ({ customer: c }: Order) => [c.name, c.address, c.landmark, `${c.city}, ${c.state} ${c.pincode}`].filter(Boolean);
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);

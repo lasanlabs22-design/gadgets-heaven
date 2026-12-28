@@ -4,13 +4,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BuyBar, BuyBox } from "@/components/Cart";
 import { combos, getCombo, rupees } from "@/lib/catalog";
+import { shareImage } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => combos.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCombo((await params).slug);
-  return c ? { title: c.name, description: `${c.description} ${rupees(c.price)}.`, openGraph: { images: [c.photos[0].src] } } : {};
+  return c ? { title: c.name, description: `${c.description} ${rupees(c.price)}.`, openGraph: { siteName: "Gadgets Heaven", type: "website", locale: "en_IN", images: [shareImage(c.slug, c.photos[0].alt)] } } : {};
 }
 
 export default async function ComboPage({ params }: Props) {
