@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { rupees } from "@/lib/catalog";
 import { customerChatLink } from "@/lib/contact";
-import { orderEmail } from "@/lib/mail";
+import { customerEmail, ownerEmail } from "@/lib/mail";
 import { findByToken } from "@/lib/orders";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +20,7 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
         <p className="lead">{paid
           ? `Thanks, ${c.name}. We have your payment and will start packing.`
           : "We have not received confirmation of your payment yet. If you have just paid, refresh this page in a minute. Please do not pay twice."}</p>
+        {paid && c.email && (!o.receipt || o.receipt === "sent") && <p className="muted sent-to">Your confirmation email is going to {c.email}.</p>}
         <dl className="facts">
           <div><dt>Order number</dt><dd>{o.id}</dd></div>
           <div><dt>Delivering to</dt><dd>{c.name}, +91 {c.phone}<br />{c.address}{c.landmark && `, ${c.landmark}`}<br />{c.city}, {c.state} {c.pincode}</dd></div>
@@ -36,9 +37,9 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
       </aside>
       {o.mode === "mock" && o.alert === "preview" && (
         <section className="preview" aria-labelledby="pv">
-          <h2 id="pv">Demo: the store owner’s email</h2>
-          <p className="muted">Email is not connected yet, so nothing was sent. The store owner will get this automatically once it is.</p>
-          <pre>{orderEmail(o).text}</pre>
+          <h2 id="pv">Demo: the two emails</h2>
+          <p className="muted">Email is not connected yet, so nothing was sent. Once it is, these go out automatically after each payment.</p>
+          <div className="mails"><div><h3>To the store owner</h3><pre>{ownerEmail(o).text}</pre></div>{c.email && <div><h3>To the customer</h3><pre>{customerEmail(o).text}</pre></div>}</div>
         </section>
       )}
     </div>

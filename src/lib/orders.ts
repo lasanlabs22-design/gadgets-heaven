@@ -8,6 +8,8 @@ import type { CartItem, Customer } from "./validation";
 // POC storage: a JSON file. It works on one long-running server only.
 // Before launch, reimplement these functions on a hosted database.
 
+export type MailStatus = "sent" | "preview" | "failed";
+
 export type Order = {
   id: string; // shown to people
   token: string; // unguessable, used in the order page URL
@@ -20,7 +22,8 @@ export type Order = {
   razorpayOrderId?: string;
   paymentId?: string;
   paidAt?: string;
-  alert?: "sent" | "preview" | "failed";
+  alert?: MailStatus; // email to the owner
+  receipt?: MailStatus; // email to the customer
 };
 
 const FILE = path.join(process.cwd(), "data", "orders.json");
@@ -87,8 +90,8 @@ export const markPaid = (token: string, paymentId: string) =>
     return structuredClone(o);
   });
 
-export const setAlert = (token: string, alert: Order["alert"]) =>
+export const setMail = (token: string, kind: "alert" | "receipt", status: MailStatus) =>
   mutate((all) => {
     const o = all.find((x) => x.token === token);
-    if (o && o.alert !== "sent") o.alert = alert;
+    if (o && o[kind] !== "sent") o[kind] = status;
   });

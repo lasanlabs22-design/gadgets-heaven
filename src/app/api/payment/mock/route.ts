@@ -1,4 +1,4 @@
-import { alertOwner } from "@/lib/mail";
+import { sendOrderEmails } from "@/lib/mail";
 import { findByToken, markPaid } from "@/lib/orders";
 import { paymentMode } from "@/lib/razorpay";
 
@@ -8,6 +8,6 @@ export async function POST(req: Request) {
   const order = paymentMode() === "mock" && typeof token === "string" ? await findByToken(token) : undefined;
   if (order?.mode !== "mock") return Response.json({ error: "Not available." }, { status: 404 });
   const paid = await markPaid(order.token, "mock_" + order.id);
-  if (paid) await alertOwner(paid);
+  if (paid) await sendOrderEmails(paid);
   return Response.json({ ok: true });
 }

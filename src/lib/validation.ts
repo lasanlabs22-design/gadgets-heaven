@@ -18,7 +18,7 @@ export const customerSchema = z.object({
   phone: z.string()
     .transform((s) => s.replace(/[\s-]/g, "").replace(/^(\+91|91(?=\d{10}$)|0)/, ""))
     .pipe(z.string().regex(/^[6-9]\d{9}$/, "Enter a 10-digit Indian mobile number")),
-  email: z.union([z.literal(""), z.email("Enter a valid email, or leave this blank")]),
+  email: z.string().trim().pipe(z.email("Enter a valid email for your order confirmation")),
   address: line(8, 200, "Enter your house number, building and street"),
   landmark: line(0, 100, ""),
   city: line(2, 60, "Enter your city or town"),
