@@ -1,0 +1,13 @@
+node_modules
+.next
+.env*
+!.env.example
+data
+next-env.d.ts
+*.tsbuildinfo
+
+# Written by next dev
+AGENTS.md
+
+# Client originals stay off the public repo
+docs/client-photos
