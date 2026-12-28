@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { rupees } from "@/lib/catalog";
+import { customerChatLink } from "@/lib/contact";
+import { orderEmail } from "@/lib/mail";
 import { findByToken } from "@/lib/orders";
-import { alertText, customerChatLink } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Your order", robots: { index: false }, referrer: "no-referrer" };
@@ -35,9 +36,9 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
       </aside>
       {o.mode === "mock" && o.alert === "preview" && (
         <section className="preview" aria-labelledby="pv">
-          <h2 id="pv">Demo: the store’s WhatsApp alert</h2>
-          <p className="muted">WhatsApp is not connected yet, so nothing was sent. The store owner will get these details automatically once it is.</p>
-          <pre>{alertText(o).replaceAll("*", "")}</pre>
+          <h2 id="pv">Demo: the store owner’s email</h2>
+          <p className="muted">Email is not connected yet, so nothing was sent. The store owner will get this automatically once it is.</p>
+          <pre>{orderEmail(o).text}</pre>
         </section>
       )}
     </div>

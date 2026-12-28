@@ -1,8 +1,9 @@
-import { findByRazorpayId } from "@/lib/orders";
+import { alertOwner } from "@/lib/mail";
+import { findByRazorpayId, markPaid } from "@/lib/orders";
 import { verifyWebhook } from "@/lib/razorpay";
-import { completeOrder } from "@/lib/whatsapp";
 
 // Confirms orders even when the customer closes the tab right after paying.
+// An error reply makes Razorpay call again later, so a failed owner email gets more chances.
 export async function POST(req: Request) {
   const raw = await req.text();
   if (!verifyWebhook(raw, req.headers.get("x-razorpay-signature") ?? "")) return new Response("Bad signature", { status: 400 });
@@ -10,7 +11,8 @@ export async function POST(req: Request) {
   if (event.event === "order.paid") {
     const payment = event.payload?.payment?.entity;
     const order = payment?.order_id ? await findByRazorpayId(payment.order_id) : undefined;
-    if (order) await completeOrder(order.token, payment.id);
+    const paid = order && await markPaid(order.token, payment.id);
+    if (paid && !(await alertOwner(paid, 1))) return new Response("Owner email failed", { status: 500 });
   }
   return new Response("ok");
 }

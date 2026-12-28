@@ -18,7 +18,7 @@ export const policies = [
   { slug: "privacy", title: "Privacy", body: [
     "We collect your name, phone number, delivery address and, if you give it, your email. We use them to deliver your order and to help you with it.",
     "Payments are handled by Razorpay. We never see or store your card, UPI or bank details.",
-    "We share your delivery details only with the services needed to complete your order, such as couriers, our payment provider and WhatsApp, which we use for order alerts.",
+    "We share your delivery details only with the services needed to complete your order, such as couriers, our payment provider and the email service that sends us your order.",
     "To see, correct or delete your details, contact us.",
   ] },
   { slug: "terms", title: "Terms of sale", body: [
