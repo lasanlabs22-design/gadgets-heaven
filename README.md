@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. With no keys set, checkout uses a simulated payment and shows a preview of the owner’s email.
+Open http://localhost:3000. With no keys set, checkout uses a simulated payment and shows a preview of both emails.
 
 ## Where things are
 
@@ -32,7 +32,7 @@ Open http://localhost:3000. With no keys set, checkout uses a simulated payment 
 3. Set `MAIL_FROM` to an address on that domain, and `ORDER_EMAIL` to the owner's inbox. Separate several inboxes with commas.
 4. Restart and place an order. Without Razorpay keys the email arrives marked `[TEST]`.
 
-The owner gets one email per paid order. A failed email is tried three times. After that the Razorpay webhook returns an error, so Razorpay calls again later and the email gets another chance. The last result is saved as `alert` on the order.
+The owner gets one email per paid order, and the customer gets a receipt. Replies to the receipt go to `ORDER_EMAIL`, so customers can see that address. A failed email is tried three times. If the owner's email still fails, the Razorpay webhook returns an error, so Razorpay calls again later. The results are saved on the order as `alert` (owner) and `receipt` (customer).
 
 `STORE_WHATSAPP_NUMBER` is only used for the customer's "Ask about this order" link.
 
