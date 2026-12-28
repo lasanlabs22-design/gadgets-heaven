@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { getCombo, MAX_QTY, validOption } from "./catalog";
 
 export const STATES = [
   "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh",
@@ -18,7 +17,7 @@ export const customerSchema = z.object({
   phone: z.string()
     .transform((s) => s.replace(/[\s-]/g, "").replace(/^(\+91|91(?=\d{10}$)|0)/, ""))
     .pipe(z.string().regex(/^[6-9]\d{9}$/, "Enter a 10-digit Indian mobile number")),
-  email: z.string().trim().pipe(z.email("Enter a valid email for your order confirmation")),
+  email: z.string().trim().pipe(z.union([z.literal(""), z.email("Enter a valid email, or leave this blank")])),
   address: line(8, 200, "Enter your house number, building and street"),
   landmark: line(0, 100, ""),
   city: line(2, 60, "Enter your city or town"),
@@ -27,12 +26,4 @@ export const customerSchema = z.object({
 });
 export type Customer = z.infer<typeof customerSchema>;
 
-export const itemSchema = z
-  .object({ slug: z.string(), option: z.string(), qty: z.number().int().min(1).max(MAX_QTY) })
-  .refine((i) => { const c = getCombo(i.slug); return !!c && validOption(c, i.option); }, "This item is no longer available");
-export type CartItem = z.infer<typeof itemSchema>;
-
-export const checkoutSchema = z.object({
-  items: z.array(itemSchema).min(1, "Your cart is empty").max(20),
-  customer: customerSchema,
-});
+export type CartItem = { slug: string; option: string; qty: number };

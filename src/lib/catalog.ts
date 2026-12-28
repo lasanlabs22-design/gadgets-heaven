@@ -1,5 +1,4 @@
-// Single source of truth for products and prices. The server prices every
-// order from this file; amounts sent by the browser are never trusted.
+// Single source of truth for products and prices.
 
 export type Photo = { src: string; alt: string };
 export type Combo = {

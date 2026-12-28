@@ -84,7 +84,7 @@ export async function createStage(canvas: HTMLCanvasElement, slides: Slide[], on
 
   let W = 0, H = 0, quality = 1, narrow = false;
   // Ordinary screens get extra detail for the watch; phone screens are dense enough already.
-  const fine = () => { const k = renderer.getPixelRatio() < 1.4 ? 1.5 : 1; return [Math.round(u.uDev.value.x * k), Math.round(u.uDev.value.y * k)] as const; };
+  const fine = () => { const k = renderer.getPixelRatio() < 1.4 ? 1.5 : 1; return [Math.max(1, Math.round(u.uDev.value.x * k)), Math.max(1, Math.round(u.uDev.value.y * k))] as const; };
   const layout = (force = false) => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h || (!force && w === W && Math.abs(h - H) < 1)) return;
@@ -116,6 +116,7 @@ export async function createStage(canvas: HTMLCanvasElement, slides: Slide[], on
 
   const draw = (now: number) => {
     frame = requestAnimationFrame(draw);
+    if (!W) { last = now; return layout(); } // the page has no size yet
     const dt = (now - last) / 1000;
     clock += Math.min(0.05, dt); last = now;
     // Slower phones get fewer pixels, not fewer frames.
