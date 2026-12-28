@@ -38,7 +38,7 @@ export default function Home() {
         <ol className="steps">
           <li><h3>Pick your watch</h3><p>Add it to your cart and enter your delivery address.</p></li>
           <li><h3>Pay with Razorpay</h3><p>Use UPI, a card, net banking or a wallet. We never see your payment details.</p></li>
-          <li><h3>We start packing</h3><p>Your order reaches our WhatsApp the moment you pay.</p></li>
+          <li><h3>We start packing</h3><p>Your order reaches us the moment you pay.</p></li>
         </ol>
       </section>
       <section className="wrap section split" id="questions">

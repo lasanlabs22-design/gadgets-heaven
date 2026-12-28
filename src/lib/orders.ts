@@ -74,19 +74,21 @@ export const saveOrder = (order: Order) => mutate((all) => void all.push(order))
 export const findByToken = async (token: string) => (await load()).find((o) => o.token === token);
 export const findByRazorpayId = async (id: string) => (await load()).find((o) => o.razorpayOrderId === id);
 
-/** Returns the order only for the caller that flips it to paid, so the alert goes out once. */
+/** Safe to call twice, from the browser callback and the webhook. The first payment is kept. */
 export const markPaid = (token: string, paymentId: string) =>
   mutate((all) => {
     const o = all.find((x) => x.token === token);
-    if (!o || o.status === "paid") return null;
-    o.status = "paid";
-    o.paymentId = paymentId;
-    o.paidAt = new Date().toISOString();
+    if (!o) return null;
+    if (o.status !== "paid") {
+      o.status = "paid";
+      o.paymentId = paymentId;
+      o.paidAt = new Date().toISOString();
+    }
     return structuredClone(o);
   });
 
 export const setAlert = (token: string, alert: Order["alert"]) =>
   mutate((all) => {
     const o = all.find((x) => x.token === token);
-    if (o) o.alert = alert;
+    if (o && o.alert !== "sent") o.alert = alert;
   });

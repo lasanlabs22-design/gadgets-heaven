@@ -1,6 +1,6 @@
 # Gadgets Heaven
 
-Smartwatch storefront for gadgetsheaven.online. One Next.js app: pages, API routes, Razorpay checkout and WhatsApp order alerts.
+Smartwatch storefront for gadgetsheaven.online. One Next.js app: pages, API routes, Razorpay checkout and order emails through Resend.
 
 ## Run it
 
@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. With no keys set, checkout uses a simulated payment and shows a preview of the WhatsApp alert.
+Open http://localhost:3000. With no keys set, checkout uses a simulated payment and shows a preview of the owner’s email.
 
 ## Where things are
 
@@ -25,20 +25,16 @@ Open http://localhost:3000. With no keys set, checkout uses a simulated payment 
 1. Copy `.env.example` to `.env.local`. Add the test key ID and secret, then restart.
 2. Once hosted, add a webhook in Razorpay for `https://gadgetsheaven.online/api/payment/webhook` with the `order.paid` event, and set the same secret in `RAZORPAY_WEBHOOK_SECRET`. This confirms orders when a customer closes the tab after paying.
 
-## Connect WhatsApp
+## Connect order emails
 
-Set `STORE_WHATSAPP_NUMBER`. For automatic alerts, set up the WhatsApp Cloud API in a Meta developer account, using a sender number different from the owner's. Create a Utility template called `new_order_alert` and wait for approval:
+1. Create a Resend account and an API key. Put it in `.env.local` as `RESEND_API_KEY`.
+2. Add gadgetsheaven.online under Domains in Resend, then add the DNS records it shows at the domain provider and wait until it says Verified.
+3. Set `MAIL_FROM` to an address on that domain, and `ORDER_EMAIL` to the owner's inbox. Separate several inboxes with commas.
+4. Restart and place an order. Without Razorpay keys the email arrives marked `[TEST]`.
 
-```
-New paid order {{1}}
-Customer: {{2}}, {{3}}
-Items: {{4}}
-Total: {{5}}
-Deliver to: {{6}}
-Please pack this order.
-```
+The owner gets one email per paid order. A failed email is tried three times. After that the Razorpay webhook returns an error, so Razorpay calls again later and the email gets another chance. The last result is saved as `alert` on the order.
 
-Then fill in the `WHATSAPP_` values. Failed alerts are logged and marked `"alert": "failed"` on the order. They are not retried.
+`STORE_WHATSAPP_NUMBER` is only used for the customer's "Ask about this order" link.
 
 ## Before launch
 
