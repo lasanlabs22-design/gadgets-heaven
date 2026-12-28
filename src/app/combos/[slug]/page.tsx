@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BuyBox } from "@/components/Cart";
+import { BuyBar, BuyBox } from "@/components/Cart";
 import { combos, getCombo, rupees } from "@/lib/catalog";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -19,10 +19,10 @@ export default async function ComboPage({ params }: Props) {
   const other = combos.find((x) => x !== c);
   return (
     <div className="wrap page product">
-      <div className="gallery">
+      <div className="gallery" role="region" aria-label="Product photos" tabIndex={0}>
         {c.photos.map((p, i) => (
           <figure key={p.src} className={p.src.includes("-real") ? "real" : undefined}>
-            <Image src={p.src} alt={p.alt} width={1536} height={p.src.includes("-real") ? 2048 : 1024} priority={i === 0} quality={92} sizes="(max-width: 860px) 100vw, 60vw" />
+            <Image src={p.src} alt={p.alt} width={1536} height={p.src.includes("-real") ? 2048 : 1024} priority={i === 0} quality={92} sizes="(max-width: 860px) 90vw, 60vw" />
             {p.src.includes("-real") && <figcaption>The actual box, unedited.</figcaption>}
           </figure>
         ))}
@@ -39,6 +39,7 @@ export default async function ComboPage({ params }: Props) {
         <ul className="rules">{c.box.map((b) => <li key={b}>{b}</li>)}</ul>
         {other && <Link className="link" href={`/combos/${other.slug}`}>See the {other.name}, {rupees(other.price)}</Link>}
       </div>
+      <BuyBar slug={c.slug} />
     </div>
   );
 }
