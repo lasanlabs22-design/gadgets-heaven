@@ -4,6 +4,13 @@ import { T10Chapter } from "@/components/T10Chapter";
 import { getCombo } from "@/lib/catalog";
 import { findImage } from "@/lib/images";
 
+const questions = [
+  ["Which phones do the watches work with?", "The Ultra 4 Pro works with Android phones and iPhones through its app. The QR code for the app is in the manual."],
+  ["Do I get all seven straps?", "Yes. Every Ultra 4 Pro box has the watch, all seven straps, a charging cable and a manual."],
+  ["Can I pay cash on delivery?", "Not yet. You can pay by UPI, card, net banking or wallet through Razorpay."],
+  ["What if something arrives damaged?", "Message us on WhatsApp within 7 days with a photo or video. We will replace it or refund you."],
+];
+
 const ultra = getCombo("ultra-4-pro")!, t10 = getCombo("t10-ultra")!;
 const product = (c: typeof ultra) => ({ name: c.name, price: c.price, href: `/combos/${c.slug}` });
 
@@ -26,6 +33,18 @@ export default function Home() {
       <HeroStage slides={lead.length ? [...lead, products[0]] : products} />
       <StrapStudio />
       <T10Chapter />
+      <section className="wrap section split" id="ordering">
+        <h2>From cart to doorstep</h2>
+        <ol className="steps">
+          <li><h3>Pick your watch</h3><p>Add it to your cart and enter your delivery address.</p></li>
+          <li><h3>Pay with Razorpay</h3><p>Use UPI, a card, net banking or a wallet. We never see your payment details.</p></li>
+          <li><h3>We start packing</h3><p>Your order reaches our WhatsApp the moment you pay.</p></li>
+        </ol>
+      </section>
+      <section className="wrap section split" id="questions">
+        <h2>Before you order</h2>
+        <div>{questions.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+      </section>
     </>
   );
 }
