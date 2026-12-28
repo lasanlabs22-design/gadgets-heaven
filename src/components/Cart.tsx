@@ -116,7 +116,7 @@ export function BuyBox({ slug }: { slug: string }) {
   const [error, setError] = useState(false);
   const { add, open, ready } = useCart();
   return (
-    <form className="buy" onSubmit={(e) => {
+    <form className="buy" id="buy" onSubmit={(e) => {
       e.preventDefault();
       if (!validOption(combo, option)) return setError(true);
       add(slug, option);
@@ -133,6 +133,24 @@ export function BuyBox({ slug }: { slug: string }) {
       </fieldset>}
       <button className="btn wide" disabled={!ready}>Add to cart, {rupees(combo.price)}</button>
     </form>
+  );
+}
+
+/** Phones only: keeps the price and button in reach while the main button is off screen. */
+export function BuyBar({ slug }: { slug: string }) {
+  const combo = getCombo(slug)!;
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setShow(!e.isIntersecting));
+    const form = document.querySelector(".buy");
+    if (form) io.observe(form);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className="buy-bar" hidden={!show}>
+      <p><b>{combo.name}</b><span>{rupees(combo.price)}</span></p>
+      {combo.option ? <a className="btn" href="#buy">Choose</a> : <AddButton slug={slug} />}
+    </div>
   );
 }
 
