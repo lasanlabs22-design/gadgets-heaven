@@ -18,6 +18,7 @@ Open http://localhost:3000. With no keys set, checkout uses a simulated payment 
 - Strap colours and moods: `src/components/StrapStudio.tsx`
 - Policy pages: `src/lib/policies.ts`
 - Images: `docs/IMAGE-PROMPTS.md`
+- Pictures for shared links: `public/images/share/<product slug>.jpg`, 1200 x 630. Every live product needs one
 - Orders: `src/lib/orders.ts`, saved in `data/orders.json`
 
 ## Connect Razorpay
