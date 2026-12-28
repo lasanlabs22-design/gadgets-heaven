@@ -92,7 +92,7 @@ button { cursor: pointer; }
 .studio { height: 520vh; position: relative; }
 .studio-pin { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: hidden; color: var(--ink); background: var(--bg); transition: background-color .9s, color .6s; }
 .studio-pin::before { content: ""; position: absolute; inset: -20%; background: radial-gradient(circle at 50% 50%, var(--glow), transparent 52%); transition: opacity .9s; }
-.studio-word { position: absolute; inset: 0 0 9svh; display: grid; place-items: center; font-size: 21.5vw; font-weight: 800; letter-spacing: -.06em; }
+.studio-word { position: absolute; inset: 0 0 9svh; display: grid; place-items: center; font-size: min(21.5vw, 42svh); font-weight: 800; letter-spacing: -.06em; }
 .studio-word span { grid-area: 1 / 1; opacity: 0; transform: translateX(18%); transition: transform 1s var(--slow), opacity .5s; } .studio-word .past { transform: translateX(-18%); } .studio-word .on { opacity: .93; transform: none; }
 .studio-watch { position: absolute; left: 50%; top: 47%; height: 142svh; aspect-ratio: 620 / 1500; transform: translate(-50%, -50%); filter: drop-shadow(0 30px 40px #0007); }
 .studio-watch div { position: absolute; inset: 0; } .head { background: url(/images/straps/watch.webp) center / 100% 100%; }
@@ -101,7 +101,7 @@ button { cursor: pointer; }
 .strap.on i { transform: none; visibility: visible; transition-delay: .12s, 0s; }
 .studio-copy { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: end; padding-block: 104px 44px; }
 .studio-copy > :first-child { grid-area: 1 / 1; align-self: start; max-width: 32vw; } .studio h2 { font-size: clamp(1.7rem, 2.7vw, 2.7rem); }
-.studio-now { font-size: 1.2rem; margin-top: 16px; }
+.studio-now { position: absolute; left: 0; bottom: 114px; font-size: 1.2rem; white-space: nowrap; } /* beside the swatches, clear of the big word */
 .studio-buy .big-price { font-size: clamp(2.2rem, 3.4vw, 3.2rem); }
 .studio-buy { grid-area: 1 / 2; justify-self: end; max-width: 330px; } .studio-buy > p:nth-child(2) { margin: 12px 0 22px; }
 .studio .btn:not(.ghost) { background: var(--ink); color: var(--bg); border-color: var(--ink); } .studio .btn { transition: none; } .studio .ghost:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); } .studio :focus-visible { outline-color: var(--ink); }
@@ -186,17 +186,29 @@ form > .btn + .muted { margin-top: 14px; }
   .stage-scrim { background: linear-gradient(transparent 38%, #08090be6 66%, var(--base)); } .stage-still { height: 66%; }
   .stage h1 { font-size: clamp(2.3rem, 11.4vw, 5rem); } .stage-slide p { min-height: 0; margin: 14px 0 18px; font-size: 1.1rem; max-width: 36ch; } .stage-nav { margin-top: 14px; }
   .studio { height: 420vh; } .studio-watch { height: 92svh; top: 55%; mask-image: linear-gradient(transparent 24%, #000 33%, #000 70%, transparent 79%); } .studio-word { font-size: 22vw; inset: 154px 0 auto; }
-  .studio-copy { grid-template: 1fr auto auto / minmax(0, 1fr); align-content: space-between; padding-block: 84px 20px; } .studio-copy > * { grid-area: auto !important; } .studio-copy > :first-child { max-width: none; } .studio h2 { font-size: min(5.7vw, 2.4rem); white-space: nowrap; } .studio-now { margin-top: 8px; font-size: 1.05rem; }
+  .studio-copy { grid-template: 1fr auto auto / minmax(0, 1fr); align-content: space-between; padding-block: 84px 20px; } .studio-copy > * { grid-area: auto !important; } .studio-copy > :first-child { max-width: none; } .studio h2 { font-size: min(5.7vw, 2.4rem); white-space: nowrap; } .studio-now { inset: calc(92px + min(5.7vw, 2.4rem)) auto auto 0; font-size: 1.05rem; }
   .swatches { grid-area: auto; order: 2; justify-content: space-between; margin: 0 -8px 8px; } .studio-buy { justify-self: stretch; max-width: none; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 18px; order: 3; }
   .studio-buy > p:nth-child(2) { display: none; } .studio-buy .big-price { font-size: 2rem; } .studio-buy .btns { justify-content: flex-end; flex-wrap: nowrap; gap: 8px; } .studio-buy .btn { padding-inline: 14px; white-space: nowrap; min-height: 50px; }
   .t10 { height: auto; } .t10-pin { position: relative; height: auto; min-height: 0; display: block; padding-block: 64px 8px; } .t10-photo { position: relative; width: 100%; height: 74vw; clip-path: none; } .t10-photo::after { background: linear-gradient(var(--base), transparent 18%, transparent 60%, var(--base)); } .t10-photo img { scale: 1.08; }
   .t10-copy > * { max-width: none; } .t10-size { font-size: 31vw; margin-top: -9vw; margin-bottom: 22px; transform: none; }
 }
+/* Short laptop screens: drop the extra line so the price sits lower */
+@media (min-width: 861px) and (max-height: 740px) { .studio-buy > p:nth-child(2) { display: none; } .studio-buy .big-price { margin-bottom: 16px; } }
+/* Narrow windows and tablets: dots and price have to fit either side of the strap */
+@media (min-width: 861px) and (max-width: 1100px) { .swatches { gap: 0; } .swatches button { width: 40px; } .studio-buy { max-width: 296px; } }
+@media (min-width: 861px) and (max-aspect-ratio: 1/1) { .studio-watch { height: 100vw; mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); } }
+/* Small laptops with the browser bars showing: the whole scene still has to fit */
+@media (min-width: 861px) and (max-height: 660px) {
+  .stage, .studio-pin { min-height: 480px; }
+  .stage-copy { padding-top: 72px; } .stage h1 { font-size: min(5.2vw, 10.5svh); } .stage-slide p { font-size: 1.1rem; margin: 14px 0 18px; } .stage-nav { margin-top: 16px; }
+  .studio-word { font-size: min(21.5vw, 38svh); inset: 0 0 5svh; } .studio-copy { padding-block: 88px 28px; } .studio-now { bottom: 98px; }
+  .t10 { height: auto; } .t10-pin { position: relative; height: auto; min-height: 0; padding-block: 96px 48px; } .t10-photo { clip-path: none; } .t10-photo img { scale: 1; } .t10-size { transform: none; font-size: 15vw; }
+}
 /* Phones held sideways: everything fits the short screen */
 @media (max-height: 520px) and (min-aspect-ratio: 5/4) {
   .stage, .studio-pin { min-height: 0; } .site-head > .wrap { min-height: 58px; }
   .stage-copy { padding-top: 48px; } .stage-copy > * { width: 40%; } .stage h1 { font-size: min(4.6vw, 11svh); } .stage-slide p { font-size: 1rem; margin: 10px 0 12px; min-height: 3.1em; } .stage .btn { min-height: 46px; } .stage-nav { margin-top: 4px; }
-  .studio { height: 420svh; } .studio-copy { padding-block: 68px 14px; } .studio-copy > :first-child { max-width: 34vw; } .studio h2 { font-size: 1.3rem; } .studio-now { font-size: 1rem; margin-top: 6px; } .studio-word { font-size: 15vw; inset: 0 0 -12svh; }
+  .studio { height: 420svh; } .studio-copy { padding-block: 68px 14px; } .studio-copy > :first-child { max-width: 34vw; } .studio h2 { font-size: 1.3rem; } .studio-now { font-size: 1rem; bottom: 74px; } .studio-word { font-size: min(15vw, 34svh); inset: 0 0 -4svh; }
   .studio-buy > p:nth-child(2) { display: none; } .studio-buy .big-price { font-size: 1.8rem; margin-bottom: 10px; } .studio-buy .btn { min-height: 46px; padding-inline: 18px; } .swatches { margin-bottom: 0; gap: 0; } .swatches button { width: 44px; }
   .t10 { height: auto; } .t10-pin { position: relative; height: auto; min-height: 0; padding-block: 90px 40px; } .t10-photo { clip-path: none; } .t10-photo img { scale: 1; } .t10-copy > * { max-width: 42%; } .t10-size { transform: none; font-size: 15vw; }
   .gallery figure { flex-basis: min(60%, 420px); } .menu-watches { grid-template-columns: 1fr 1fr; } .menu-watches a { border-right: 1px solid var(--line); } .menu-top { min-height: 58px; } .menu-links { display: grid; grid-template-columns: repeat(3, 1fr); } .menu-links a { padding: 13px 0; font-size: 1.15rem; }
