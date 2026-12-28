@@ -16,9 +16,9 @@ export const policies = [
     "To cancel an order, message us before it is dispatched and we will refund it in full.",
   ] },
   { slug: "privacy", title: "Privacy", body: [
-    "We collect your name, phone number, delivery address and, if you give it, your email. We use them to deliver your order and to help you with it.",
+    "We collect your name, phone number, email and delivery address. We use them to deliver your order, email you a confirmation and help you with it.",
     "Payments are handled by Razorpay. We never see or store your card, UPI or bank details.",
-    "We share your delivery details only with the services needed to complete your order, such as couriers, our payment provider and the email service that sends us your order.",
+    "We share your delivery details only with the services needed to complete your order, such as couriers, our payment provider and the service that sends our order emails.",
     "To see, correct or delete your details, contact us.",
   ] },
   { slug: "terms", title: "Terms of sale", body: [

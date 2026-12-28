@@ -30,7 +30,7 @@ async function post(url: string, data: object) {
 const fields = [
   { name: "name", label: "Full name", autoComplete: "name" },
   { name: "phone", label: "Mobile number", autoComplete: "tel", type: "tel", hint: "The courier will call this number." },
-  { name: "email", label: "Email (optional)", autoComplete: "email", type: "email" },
+  { name: "email", label: "Email", autoComplete: "email", type: "email", hint: "We send your order confirmation here." },
   { name: "address", label: "House number, building and street", autoComplete: "street-address", wide: true },
   { name: "landmark", label: "Landmark (optional)", wide: true },
   { name: "pincode", label: "PIN code", autoComplete: "postal-code", inputMode: "numeric" as const },
