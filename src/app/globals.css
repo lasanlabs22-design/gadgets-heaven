@@ -50,6 +50,9 @@ button { cursor: pointer; }
 .stage { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: var(--base); }
 .stage canvas, .stage-still, .stage-scrim { position: absolute; inset: 0; width: 100%; height: 100%; } .stage canvas { display: block; }
 .stage-still { object-fit: cover; }
+.stage { touch-action: pan-y; }
+.stage-boot { position: absolute; left: 50%; top: 47%; width: min(62svh, 84vw); aspect-ratio: 1; translate: -50% -50%; border: 1px solid #ff6a1440; border-radius: 50%; animation: breathe 1.6s ease-in-out infinite alternate; }
+@keyframes breathe { to { border-color: #ff6a14b3; } }
 .stage-scrim { background: linear-gradient(270deg, #08090bf5 34%, #08090bb8 46%, transparent 64%), linear-gradient(transparent 82%, var(--base)); opacity: 0; transition: opacity 1.4s; }
 .stage-copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; opacity: 0; transition: opacity 1.2s; }
 .stage-copy > * { width: 38%; }

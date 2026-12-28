@@ -1,6 +1,6 @@
 # Photos of people for the hero
 
-Save each file with the name shown. They become the first slides automatically, with the same moving camera and particle change. Use `.png`, `.jpg` or `.webp`. Rebuild the hosted site after adding them.
+Save each file with the name shown. They become the first slides automatically, with the same moving camera and light ring. Use `.png`, `.jpg` or `.webp`. Rebuild the hosted site after adding them.
 
 **Upload the client's product photo with every prompt**, so the watch in the picture is the one buyers receive. The originals are in `docs/client-photos` on the project laptop (they are not in this public repository): use `15.jpg` for the Ultra 4 Pro and `2.jpg` for the T10 Ultra.
 

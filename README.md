@@ -14,7 +14,7 @@ Open http://localhost:3000. With no keys set, checkout uses a simulated payment 
 ## Where things are
 
 - Products, prices and draft products: `src/lib/catalog.ts`
-- Hero slideshow: `src/app/page.tsx`, particle engine in `src/components/stage.ts`
+- Hero slideshow: `src/app/page.tsx`, lens engine in `src/components/stage.ts`, 3D watch in `src/components/watch3d.ts`. Each slide names the `spot` where its watch sits
 - Strap colours and moods: `src/components/StrapStudio.tsx`
 - Policy pages: `src/lib/policies.ts`
 - Images: `docs/IMAGE-PROMPTS.md`
