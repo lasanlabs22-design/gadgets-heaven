@@ -1,5 +1,6 @@
 import { HeroStage, type Slide } from "@/components/HeroStage";
 import { StrapStudio } from "@/components/StrapStudio";
+import { T10Chapter } from "@/components/T10Chapter";
 import { getCombo } from "@/lib/catalog";
 import { findImage } from "@/lib/images";
 
@@ -24,6 +25,7 @@ export default function Home() {
     <>
       <HeroStage slides={lead.length ? [...lead, products[0]] : products} />
       <StrapStudio />
+      <T10Chapter />
     </>
   );
 }
