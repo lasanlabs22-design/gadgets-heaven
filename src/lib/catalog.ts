@@ -27,9 +27,10 @@ const all: Combo[] = [
     box: ["1 Ultra 4 Pro smartwatch", "7 interchangeable straps", "1 charging cable", "1 user manual"],
     photos: [
       { src: "/images/products/ultra-4-pro-light.webp", alt: "Ultra 4 Pro with its orange box, seven straps and charging cable" },
+      { src: "/images/products/ultra-4-pro-steel.webp", alt: "Ultra 4 Pro on its steel strap, worn with a cream silk shirt at a wedding" },
       { src: "/images/products/ultra-4-pro-lineup.webp", alt: "The watch beside all seven straps: two plain, three ribbed, one pink and one steel" },
+      { src: "/images/products/ultra-4-pro-swap.webp", alt: "Hands sliding the pink strap onto the Ultra 4 Pro, with the orange and navy straps beside it" },
       { src: "/images/products/ultra-4-pro-dark.webp", alt: "Ultra 4 Pro on a stone block in front of its open box" },
-      { src: "/images/products/ultra-4-pro-real.webp", alt: "Unedited photo of a sealed Ultra 4 Pro box" },
     ],
   },
   {
@@ -42,8 +43,9 @@ const all: Combo[] = [
     box: ["1 T10 Ultra smartwatch", "1 orange strap", "1 magnetic charging cable", "1 user manual"],
     photos: [
       { src: "/images/products/t10-ultra-side.webp", alt: "T10 Ultra in its open box with the orange strap and magnetic charger" },
+      { src: "/images/products/t10-ultra-closeup.webp", alt: "T10 Ultra standing on its orange strap with a colourful watch face" },
       { src: "/images/products/t10-ultra-box.webp", alt: "T10 Ultra box standing behind the open tray" },
-      { src: "/images/products/t10-ultra-real.webp", alt: "Unedited photo of the T10 Ultra box and contents" },
+      { src: "/images/products/t10-ultra-bedside.webp", alt: "T10 Ultra on its magnetic charger on a bedside table" },
     ],
   },
 

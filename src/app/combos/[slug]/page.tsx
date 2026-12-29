@@ -22,9 +22,8 @@ export default async function ComboPage({ params }: Props) {
     <div className="wrap page product">
       <div className="gallery" role="region" aria-label="Product photos" tabIndex={0}>
         {c.photos.map((p, i) => (
-          <figure key={p.src} className={p.src.includes("-real") ? "real" : undefined}>
-            <Image src={p.src} alt={p.alt} width={1536} height={p.src.includes("-real") ? 2048 : 1024} priority={i === 0} quality={92} sizes="(max-width: 860px) 90vw, 60vw" />
-            {p.src.includes("-real") && <figcaption>The actual box, unedited.</figcaption>}
+          <figure key={p.src}>
+            <Image src={p.src} alt={p.alt} width={1536} height={1024} priority={i === 0} quality={92} sizes="(max-width: 860px) 90vw, 60vw" />
           </figure>
         ))}
       </div>
