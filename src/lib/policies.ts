@@ -20,6 +20,7 @@ export const policies = [
   { slug: "privacy", title: "Privacy", body: [
     "We ask for your name, phone number and delivery address and, if you give it, your email. We use them to contact you about your order and deliver it.",
     "This website does not store your details. They reach us in the WhatsApp message you send, so WhatsApp’s own privacy policy applies too.",
+    "The visit counter at the foot of the site keeps only a total. It stores nothing about you, and notes today’s date in your browser so you are counted once a day.",
     "We share your delivery details only with the courier who brings your order.",
     "To see, correct or delete your details, contact us.",
   ] },
