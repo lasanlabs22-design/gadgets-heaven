@@ -3,6 +3,7 @@ import { Archivo } from "next/font/google";
 import Link from "next/link";
 import { CartProvider } from "@/components/Cart";
 import { Logo, SiteHeader } from "@/components/SiteHeader";
+import { VisitCounter } from "@/components/VisitCounter";
 import { policies } from "@/lib/policies";
 import { shareImage, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <footer className="site-foot"><div className="wrap">
             <div><Logo /><p>Smartwatches and combos, delivered across India.</p></div>
             <nav aria-label="Policies">{policies.map((p) => <Link key={p.slug} href={`/policies/${p.slug}`}>{p.title}</Link>)}</nav>
+            <VisitCounter />
           </div></footer>
         </CartProvider>
       </body>

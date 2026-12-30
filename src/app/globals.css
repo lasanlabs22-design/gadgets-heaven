@@ -166,6 +166,13 @@ form > .btn + .muted { margin-top: 14px; }
 .site-foot { border-top: 1px solid var(--line); color: var(--muted); } .site-foot .logo img { height: 76px; }
 .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; padding-block: 52px; } .site-foot p { margin-top: 10px; }
 .site-foot nav { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: center; } .site-foot nav a { padding: 8px 0; } .site-foot nav a:hover { color: var(--ember); }
+/* Visit counter: each digit is a strip of numbers that rolls inside its window */
+.visits { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding-top: 28px; border-top: 1px solid var(--line); } .site-foot .visits p { margin: 0; }
+.odometer { display: flex; gap: 4px; font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-stretch: 125%; font-weight: 700; line-height: 1.5; color: var(--text); font-variant-numeric: tabular-nums; }
+.odometer span { position: relative; width: 1.12em; height: 1.5em; overflow: hidden; background: var(--panel); border: 1px solid var(--line); } .odometer span:last-child { color: var(--ember); }
+.odometer span::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--base), transparent 32%, transparent 68%, var(--base)); }
+.odometer i { display: block; font-style: normal; } .odometer b { display: block; font-weight: inherit; text-align: center; }
+.visits.on i { transform: translateY(calc(var(--d) * -5%)); transition: transform 1.9s var(--slow) calc(var(--i) * 90ms); }
 
 /* Stacked pages: tablets and phones */
 @media (max-width: 860px) {
